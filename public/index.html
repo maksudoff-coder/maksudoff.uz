@@ -415,6 +415,33 @@ body[data-bg="6"] .pj-shot{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px
 .tut-ring b{position:absolute;left:0;right:0;top:70px;font:600 28px var(--serif);color:#1F2340}
 .tut-ring small{display:block;margin-top:10px;font:500 13px var(--text);color:#5A6178}
 
+.mk-math{display:flex;background:#F3F6F4;font-family:var(--text)}
+.mk-math aside{width:220px;background:linear-gradient(180deg,#1E8E5A,#157048);padding:22px 14px;color:#DDF3E7}
+.mm-logo{display:flex;align-items:center;gap:10px;margin:0 6px 22px}
+.mm-logo span{width:38px;height:38px;border-radius:11px;background:#fff;color:#1E8E5A;display:grid;place-items:center;font:700 20px var(--text)}
+.mm-logo b{font:700 16px var(--text);color:#fff;line-height:1.1}
+.mm-logo small{display:block;font:500 11px var(--text);color:#A9E0C4}
+.mk-math aside p{margin:0 0 4px;padding:10px 12px;border-radius:10px;font:500 14px var(--text)}
+.mk-math aside p.on{background:#fff;color:#157048;font-weight:600}
+.mm-main{flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:16px}
+.mm-top{display:flex;align-items:center;justify-content:space-between}
+.mm-top h4{margin:0;font:700 22px var(--text);color:#17251E}
+.mm-lang{font:600 11.5px var(--mono);color:#6B7C73;background:#fff;border-radius:8px;padding:7px 10px;box-shadow:0 0 0 1px #E1E8E4}
+.mm-hello{position:relative;background:linear-gradient(120deg,#EEE6FB,#FBF0DE);border-radius:16px;padding:22px 24px}
+.mm-hello b{display:block;font:700 20px var(--text);color:#17251E}
+.mm-hello small{display:block;margin-top:6px;font:500 13px var(--text);color:#5E6B64}
+.mm-hello span{display:inline-block;margin-top:14px;background:#1E8E5A;color:#fff;border-radius:9px;padding:8px 14px;font:600 13px var(--text)}
+.mm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mm-stats div{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px #E1E8E4}
+.mm-stats b{display:block;font:700 24px var(--text);color:#17251E}
+.mm-stats small{font:500 12px var(--text);color:#6B7C73}
+.mm-stats .att b{color:#1E8E5A}
+.mm-chart{flex:1;background:#fff;border-radius:14px;padding:14px 18px 16px;box-shadow:0 0 0 1px #E1E8E4;display:flex;flex-direction:column}
+.mm-chart small{font:600 13px var(--text);color:#17251E}
+.mm-chart .bars{flex:1;display:flex;align-items:flex-end;gap:16px;margin-top:12px}
+.mm-chart .bars i{flex:1;height:var(--h);border-radius:8px 8px 3px 3px;background:#F2A23A}
+.mm-chart .bars i.g{background:repeating-linear-gradient(135deg,#1E8E5A 0 6px,#2FA872 6px 12px)}
+
 /* sizniki */
 .pj-you .pj-shot{background:var(--card)}
 .you-v{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--ln);border-top:0;border-radius:0 0 14px 14px}
@@ -990,12 +1017,28 @@ var v=(q==='6'?'6':'1');if(document.body)document.body.dataset.bg=v;else documen
       <div class="pj-intro">
         <div class="sec-k" data-rv><b>01</b><i></i>Loyihalar</div>
         <h2 data-rv>Ishlab turgan<br><em>loyihalarim</em></h2>
-        <p data-rv>Bular chizma emas. Har biri internetda ochiq turibdi yoki har kuni ishda ishlatiladi.</p>
+        <p data-rv>Bular chizma emas. Har biri ishlab turibdi: ochiq internetda yoki mijozning yopiq tizimida.</p>
         <div class="hz-hint" data-rv><span></span>Pastga suring</div>
       </div>
 
       <article class="pj">
-        <div class="pj-meta"><span class="pj-n">01</span><span class="pj-tag">Ichki tizim</span><span class="pj-url">har kuni ishlatiladi</span></div>
+        <div class="pj-meta"><span class="pj-n">01</span><span class="pj-tag" data-ru="Для клиента">Mijoz uchun</span><span class="pj-url" data-ru="закрытая платформа">yopiq platforma</span></div>
+        <div class="pj-shot"><div class="pj-bar"><i></i><i></i><i></i><span>mathclub</span></div>
+          <div class="pj-view"><div class="pj-cv mk-math">
+            <aside><div class="mm-logo"><span>∑</span><b>Math Club<small>Owner</small></b></div><p class="on">Dashboard</p><p>Teachers</p><p>Students</p><p>Week schedule</p><p>Homework</p><p>Trial lessons</p><p>Payments</p><p>Prize shop</p></aside>
+            <div class="mm-main">
+              <div class="mm-top"><h4>Dashboard</h4><span class="mm-lang">EN · RU · UZ · TR · DE</span></div>
+              <div class="mm-hello"><b>Welcome back 👋</b><small>Here is how the center is doing this week.</small><span>+ Add teacher</span></div>
+              <div class="mm-stats"><div><b>120</b><small>Students</small></div><div><b>14</b><small>Teachers</small></div><div><b>1 860</b><small>Trainings this week</small></div><div class="att"><b>96%</b><small>Attendance</small></div></div>
+              <div class="mm-chart"><small>Practice this week</small><div class="bars"><i style="--h:62%"></i><i class="g" style="--h:38%"></i><i style="--h:70%"></i><i class="g" style="--h:55%"></i><i style="--h:66%"></i><i class="g" style="--h:92%"></i><i style="--h:74%"></i></div></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="pj-txt"><h3 data-ru="Math Club">Math Club</h3><p data-ru="Учебная платформа для центра ментальной арифметики: кабинеты ученика, учителя и администратора, ежедневные тренировки, посещаемость, учёт оплат, 5 языков.">Mental arifmetika markazi uchun o'quv platformasi: o'quvchi, o'qituvchi va admin kabinetlari, kunlik mashqlar, davomat, to'lovlar hisobi, 5 tilda.</p></div>
+      </article>
+
+      <article class="pj">
+        <div class="pj-meta"><span class="pj-n">02</span><span class="pj-tag">Ichki tizim</span><span class="pj-url">har kuni ishlatiladi</span></div>
         <div class="pj-shot"><div class="pj-bar"><i></i><i></i><i></i><span>hujjat-generator</span></div>
           <div class="pj-view"><div class="pj-cv mk-sud">
             <div class="sud-form">
@@ -1021,7 +1064,7 @@ var v=(q==='6'?'6':'1');if(document.body)document.body.dataset.bg=v;else documen
       </article>
 
       <article class="pj">
-        <div class="pj-meta"><span class="pj-n">02</span><span class="pj-tag">Yopiq tizim</span><span class="pj-url">ichki foydalanish uchun</span></div>
+        <div class="pj-meta"><span class="pj-n">03</span><span class="pj-tag">Yopiq tizim</span><span class="pj-url">ichki foydalanish uchun</span></div>
         <div class="pj-shot"><div class="pj-bar"><i></i><i></i><i></i><span>bayonnoma</span></div>
           <div class="pj-view"><div class="pj-cv mk-bay">
             <aside><b>Bugungi yig'ilishlar</b><p class="on"><span>10:00</span>Yig'ilish № 1</p><p><span>11:30</span>Yig'ilish № 2</p><p><span>14:00</span>Yig'ilish № 3</p><p><span>15:30</span>Yig'ilish № 4</p></aside>
@@ -1038,7 +1081,7 @@ var v=(q==='6'?'6':'1');if(document.body)document.body.dataset.bg=v;else documen
       </article>
 
       <article class="pj">
-        <div class="pj-meta"><span class="pj-n">03</span><span class="pj-tag">Ochiq</span><a class="pj-url" href="https://maksudova.com" target="_blank" rel="noopener">maksudova.com ↗</a></div>
+        <div class="pj-meta"><span class="pj-n">04</span><span class="pj-tag">Ochiq</span><a class="pj-url" href="https://maksudova.com" target="_blank" rel="noopener">maksudova.com ↗</a></div>
         <div class="pj-shot"><div class="pj-bar"><i></i><i></i><i></i><span>maksudova.com</span></div>
           <div class="pj-view"><div class="pj-cv mk-tut">
             <header><b>Tutor <em>Maksudova</em></b><span>Topics</span><span>Practice</span><span class="me">My cabinet</span></header>
@@ -1052,7 +1095,7 @@ var v=(q==='6'?'6':'1');if(document.body)document.body.dataset.bg=v;else documen
       </article>
 
       <article class="pj pj-you">
-        <div class="pj-meta"><span class="pj-n">04</span><span class="pj-tag">Navbatda</span><span class="pj-url">sizning-biznesingiz.uz</span></div>
+        <div class="pj-meta"><span class="pj-n">05</span><span class="pj-tag">Navbatda</span><span class="pj-url">sizning-biznesingiz.uz</span></div>
         <div class="pj-shot"><div class="pj-bar"><i></i><i></i><i></i><span>sizning-biznesingiz.uz</span></div>
           <div class="pj-view you-v"><div class="plus"></div><p>Keyingi loyiha<br><em>sizniki</em> bo'lishi mumkin</p>
             <div class="you-btns"><button class="b1" data-open="aloqa">Yozish</button><button class="b2" data-go="1">Saytingizni ko'ring</button></div></div>
@@ -1060,7 +1103,7 @@ var v=(q==='6'?'6':'1');if(document.body)document.body.dataset.bg=v;else documen
         <div class="pj-txt"><h3>Sizning saytingiz</h3><p>Kafe, klinika, do'kon yoki shaxsiy sahifa. Qisqacha yozing, birinchi variantni ko'rsataman.</p></div>
       </article>
     </div>
-    <div class="hz-prog"><span id="hzn">01</span><i><b id="hzbar"></b></i><span id="hztotal">04</span></div>
+    <div class="hz-prog"><span id="hzn">01</span><i><b id="hzbar"></b></i><span id="hztotal">05</span></div>
   </div>
 </section>
 
@@ -1216,7 +1259,7 @@ const CONTACT = {
     "Masalan: Gulnora Tikuvchilik":"Например: Ателье Гульнора", "Soha":"Сфера", "Shu saytni haqiqatda qilamizmi?":"Сделаем этот сайт по-настоящему?",
     "Loyihalarim":"Мои проекты", "Nima qilaman":"Что я делаю", "Saytingiz namunasi":"Пример вашего сайта", "Sizning biznesingiz":"Ваш бизнес",
     "Ishlab turgan":"Работающие", "loyihalarim":"проекты",
-    "Bular chizma emas. Har biri internetda ochiq turibdi yoki har kuni ishda ishlatiladi.":"Это не макеты. Каждый проект открыт в интернете или каждый день используется в работе.",
+    "Bular chizma emas. Har biri ishlab turibdi: ochiq internetda yoki mijozning yopiq tizimida.":"Это не макеты. Каждый проект работает: открыто в интернете или в закрытой системе клиента.",
     "Pastga suring":"Листайте вниз", "Ochiq":"Открыт", "Yopiq tizim":"Закрытая система", "ichki foydalanish uchun":"для внутреннего использования",
     "Hujjat generatori":"Генератор документов", "Ichki tizim":"Внутренняя система", "har kuni ishlatiladi":"используется каждый день",
     "Shartnoma, ariza va dalolatnomalarni shablon bo'yicha bir necha daqiqada to'ldirib, Word faylga chiqaradi.":"За несколько минут заполняет договоры, заявления и акты по шаблону и выгружает их в Word.",

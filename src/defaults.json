@@ -3,6 +3,28 @@
  "projects": [
   {
    "title": {
+    "uz": "Math Club",
+    "ru": "Math Club"
+   },
+   "desc": {
+    "uz": "Mental arifmetika markazi uchun o'quv platformasi: o'quvchi, o'qituvchi va admin kabinetlari, kunlik mashqlar, davomat, to'lovlar hisobi, 5 tilda.",
+    "ru": "Учебная платформа для центра ментальной арифметики: кабинеты ученика, учителя и администратора, ежедневные тренировки, посещаемость, учёт оплат, 5 языков."
+   },
+   "tag": {
+    "uz": "Mijoz uchun",
+    "ru": "Для клиента"
+   },
+   "url": "",
+   "note": {
+    "uz": "yopiq platforma",
+    "ru": "закрытая платформа"
+   },
+   "bar": "mathclub",
+   "mock": "math",
+   "img": ""
+  },
+  {
+   "title": {
     "uz": "Hujjat generatori",
     "ru": "Генератор документов"
    },
