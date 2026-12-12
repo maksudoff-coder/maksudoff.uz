@@ -12,8 +12,22 @@ export default {
     const path = url.pathname;
 
     if (url.hostname === 'www.maksudoff.uz' || (url.protocol === 'http:' && url.hostname.endsWith('maksudoff.uz'))) {
-      url.hostname = 'maksudoff.uz'; url.protocol = 'https:';
+      if (url.hostname === 'www.maksudoff.uz') url.hostname = 'maksudoff.uz';
+      url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
+    }
+
+    // Mijozlar uchun namuna saytlar: <nom>.maksudoff.uz -> public/p/<nom>/
+    const sub = url.hostname.endsWith('.maksudoff.uz') ? url.hostname.slice(0, -'.maksudoff.uz'.length) : '';
+    if (sub && /^[a-z0-9-]+$/.test(sub)) {
+      const u = new URL(request.url);
+      u.pathname = '/p/' + sub + (path === '/' ? '/' : path);
+      const res = await env.ASSETS.fetch(new Request(u.toString(), request));
+      const r = new Response(res.body, res); r.headers.set('x-robots-tag', 'noindex, nofollow'); return r;
+    }
+    if (path.startsWith('/p/')) {
+      const res = await env.ASSETS.fetch(request);
+      const r = new Response(res.body, res); r.headers.set('x-robots-tag', 'noindex, nofollow'); return r;
     }
     if (path === '/api/lead') {
       if (request.method === 'POST') return leadPost({ request, env: { ...env, LEADS_KV: env.LEADS_KV || env.CONTENT } });
