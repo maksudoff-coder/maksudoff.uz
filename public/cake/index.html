@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sugarloft Bakery</title>
+<meta name="claude:search" content="Demo online cake shop in the style of a 3D product showcase: a real bakery counter scene where the selected cake floats in mid-air and the other cakes wait on the marble counter, swipe or drag to switch. Menu cards, custom cake builder, cart, checkout, order tracking and an owner dashboard where incoming orders appear. Light pastel day theme and a night theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1ec;--card:#fff;--tile:#f3ece6;--ink:#1d1412;--mute:#7d6c66;--line:#e9dfd8;--acc:#e0457b;--acc2:#fde3ec;--glass:rgba(255,255,255,.62);--scrim:246,241,236;color-scheme:light}
+:root[data-theme=dark]{--bg:#120d0c;--card:#1d1716;--tile:#241c1a;--ink:#f6ece6;--mute:#ad9992;--line:#302623;--acc:#ff6f9b;--acc2:#3b1c26;--glass:rgba(30,22,20,.6);--scrim:18,13,12;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.02;margin:0;font-weight:800}
+h2{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;transition:transform .15s,opacity .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px)}.btn.acc{background:var(--acc);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.demo{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:12px 0;transition:background .3s,box-shadow .3s}
+nav.solid{background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;max-width:1400px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 22px Outfit;margin-right:auto;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--acc);display:grid;place-items:center;color:#fff;font:800 17px Outfit;font-style:normal}
+.links{display:flex;gap:2px;background:var(--glass);backdrop-filter:blur(14px);border-radius:99px;padding:4px}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px}
+.links a:hover{background:rgba(127,127,127,.12)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--glass);backdrop-filter:blur(14px);cursor:pointer;display:grid;place-items:center}
+.cartb{background:var(--glass);backdrop-filter:blur(14px);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.cartb b{background:var(--acc);color:#fff;border-radius:99px;min-width:22px;height:22px;font-size:12px;display:grid;place-items:center;padding:0 6px}
+@media(max-width:860px){.links{display:none}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>S</i>sugarloft</a>
+  <div class="links"><a href="#menu">Menu</a><a href="#custom">Custom cake</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#track">Track order</a><a href="#admin">Owner panel</a></div>
+  <button class="ib" id="theme" aria-label="Switch day or night theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="btn cartb" id="openCart" aria-label="Open cart"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart <b id="cartCount">0</b></button>
+</div></nav>
+
+<main id="shop">
+<style>
+.hero{position:relative;height:max(100svh,680px);overflow:hidden;isolation:isolate;touch-action:pan-y}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2;transition:opacity .6s}
+.scene.night{opacity:0}:root[data-theme=dark] .scene.night{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--scrim),.92) 0,rgba(var(--scrim),.55) 30%,rgba(var(--scrim),0) 55%),linear-gradient(0deg,rgb(var(--scrim)) 0,rgba(var(--scrim),0) 22%)}
+.cake{position:absolute;left:0;top:0;transform-origin:50% 100%;transition:left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1),transform .9s cubic-bezier(.65,0,.25,1),opacity .7s,filter .9s;cursor:pointer;will-change:transform}
+.cake .spin{perspective:900px}
+.cake img{display:block;height:clamp(200px,40vh,440px);width:auto;max-width:44vw;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cake.on img{animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -16px;rotate:-1.5deg}}
+.shadow{position:absolute;left:50%;top:var(--sy,73%);width:clamp(170px,24vw,360px);height:34px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,10,.38),transparent);animation:sh 4.2s ease-in-out infinite;pointer-events:none;transition:left .9s}
+@keyframes sh{50%{scale:.82;opacity:.7}}
+.info{position:absolute;left:max(20px,calc(50% - 680px));top:120px;width:min(440px,88vw);z-index:5}
+.kick{font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.cat{font:700 13px Outfit;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:22px 0 6px}
+.info h1{font-size:clamp(40px,5.4vw,72px);text-transform:uppercase;letter-spacing:-.035em}
+.pr{display:flex;align-items:baseline;gap:16px;margin-top:14px;font:700 26px Outfit}
+.pr a{font:500 15px "Plus Jakarta Sans";color:var(--ink);text-underline-offset:4px}
+.blurb{color:var(--mute);margin:14px 0 0;max-width:360px}
+.fade{animation:fade .6s}@keyframes fade{from{opacity:0;translate:0 12px}}
+.buy{position:absolute;right:max(20px,calc(50% - 680px));bottom:90px;width:min(300px,88vw);z-index:5;background:var(--glass);backdrop-filter:blur(18px);border-radius:22px;padding:16px}
+.buy label{font-size:13px;color:var(--mute)}
+.sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.sz button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;cursor:pointer;font-weight:700;line-height:1.15}
+.sz button small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+.sz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sz button[aria-pressed=true] small{color:inherit;opacity:.7}
+.buy .btn{width:100%}
+.ctrl{position:absolute;left:max(20px,calc(50% - 680px));bottom:90px;display:flex;gap:10px;z-index:5}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:0;background:var(--glass);backdrop-filter:blur(14px);cursor:pointer;font-size:20px}
+.prog{position:absolute;left:50%;bottom:64px;translate:-50% 0;width:min(320px,60vw);z-index:5;text-align:center}
+.bar{height:6px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .6s}
+.prog small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+@media(max-width:860px){
+ .hero{height:auto;min-height:100svh;padding-bottom:290px}
+ .hero::before{background:linear-gradient(180deg,rgba(var(--scrim),.92) 0,rgba(var(--scrim),.35) 34%,rgba(var(--scrim),0) 55%),linear-gradient(0deg,rgb(var(--scrim)) 0,rgb(var(--scrim)) 22%,rgba(var(--scrim),0) 40%)}
+ .info{top:88px;left:20px}.info h1{font-size:clamp(32px,9vw,48px)}.blurb{display:none}
+ .cake img{height:clamp(170px,30vh,300px);max-width:62vw}
+ .buy{left:20px;right:20px;width:auto;bottom:24px}.ctrl{bottom:228px}.prog{bottom:240px;width:40vw;left:62%}
+}
+</style>
+<section class="hero" id="top">
+  <img class="scene" src="img/scene.webp" alt="">
+  <img class="scene night" src="img/scene-night.webp" alt="">
+  <div class="shadow" id="shadow"></div>
+  <div id="stage"></div>
+  <div class="info"><div id="infoIn">
+    <div class="kick"><span>Baked fresh every morning</span><span>·</span><span id="idx">01 / 08</span></div>
+    <div class="cat" id="hCat"></div>
+    <h1 id="hName"></h1>
+    <div class="pr"><span id="hPrice"></span><a href="#menu">See all cakes →</a></div>
+    <p class="blurb" id="hDesc"></p>
+  </div></div>
+  <div class="ctrl"><button id="prev" aria-label="Previous cake">‹</button><button id="next" aria-label="Next cake">›</button></div>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><small>Drag, swipe or tap a cake</small></div>
+  <div class="buy">
+    <label id="szL">Size</label>
+    <div class="sz" id="sz"></div>
+    <button class="btn acc" id="hAdd">Add to cart</button>
+  </div>
+</section>
+
+<style>
+.sec{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tools input{width:auto;flex:1 1 220px;border-radius:99px}.tools select{width:auto;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border-radius:28px;padding:10px 10px 18px;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(60,30,20,.4);transition:transform .25s,box-shadow .25s;cursor:pointer;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(60,30,20,.5)}
+.tile{position:relative;border-radius:20px;background:radial-gradient(circle at 50% 40%,var(--card),var(--tile) 75%);aspect-ratio:1.15;display:grid;place-items:center;overflow:hidden}
+.tile img{position:absolute;left:11%;top:12%;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 18px 14px rgba(60,30,20,.22));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card:hover .tile img{transform:translateY(-8px) rotate(-3deg) scale(1.05)}
+.badge{position:absolute;left:12px;top:12px;background:var(--ink);color:var(--bg);font:700 11px Outfit;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;z-index:1}
+.card h3{font-size:22px;margin:16px 10px 2px;letter-spacing:-.01em}
+.card p{margin:0 10px;color:var(--mute);font-size:14px}
+.cf{display:flex;align-items:center;justify-content:space-between;margin:14px 10px 0;gap:8px}
+.cf b{font:700 20px Outfit}
+.cf span{font-size:13px;color:var(--acc);font-weight:600}
+.so{position:absolute;inset:0;background:rgba(var(--scrim),.6);display:grid;place-items:center;font:800 20px Outfit;border-radius:20px;z-index:2}
+</style>
+<section class="sec" id="menu"><div class="wrap">
+  <div class="head"><div><h2>The menu</h2><p class="demo">Demo menu and prices — the shop's real cakes go here.</p></div></div>
+  <div class="tools"><div style="display:flex;gap:8px;flex-wrap:wrap" id="cats"></div>
+    <input id="search" placeholder="Search cakes" aria-label="Search cakes">
+    <select id="sort" aria-label="Sort"><option value="rec">Recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#custom{background:var(--card)}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.cb label{display:block;font-weight:600;margin:16px 0 8px;font-size:15px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.preview{perspective:900px;display:grid;place-items:center;min-height:420px;border-radius:32px;background:radial-gradient(circle at 50% 35%,var(--bg),var(--tile))}
+.tiers{transform-style:preserve-3d;transform:rotateX(60deg);animation:spin 14s linear infinite;position:relative;width:260px;height:260px}
+@keyframes spin{to{transform:rotateX(60deg) rotateZ(360deg)}}
+.tier{position:absolute;left:50%;top:50%;border-radius:50%;transform-style:preserve-3d}
+.cbtotal{font:800 42px Outfit;color:var(--acc)}
+@media(max-width:860px){.cb{grid-template-columns:1fr}.preview{min-height:320px}}
+</style>
+<section class="sec" id="custom"><div class="wrap cb">
+  <div class="preview"><div class="tiers" id="tiers"></div></div>
+  <div>
+    <h2>Design your own cake</h2>
+    <p style="color:var(--mute)">Pick tiers, size, flavor and color. We confirm every custom order by phone within 2 hours. 48h notice.</p>
+    <label>Tiers</label><div class="opts" data-k="tiers"></div>
+    <label>Base size</label><div class="opts" data-k="size"></div>
+    <label>Sponge</label><div class="opts" data-k="flavor"></div>
+    <label>Frosting color</label><div class="opts" data-k="color"></div>
+    <label for="cMsg">Message on cake (optional)</label><input id="cMsg" maxlength="40" placeholder="Happy 30th, Emma!">
+    <div style="display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap"><span class="cbtotal" id="cTotal">$0</span><button class="btn acc" id="cAdd">Add custom cake to cart</button></div>
+  </div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.how div{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 1px 0 var(--line)}
+.how b{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--acc2);color:var(--acc);font:800 18px Outfit;margin-bottom:14px}
+.how h3{font-size:21px;margin-bottom:6px}.how p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details{background:var(--card);border-radius:18px;padding:4px 20px;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--mute)}
+.trk{display:flex;gap:10px;max-width:520px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px;max-width:680px}
+.steps span{height:8px;border-radius:9px;background:var(--line)}.steps span.on{background:var(--acc)}
+.stepl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:680px;font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+<section class="sec" id="how" style="padding-top:60px"><div class="wrap">
+  <h2 style="margin-bottom:26px">How ordering works</h2>
+  <div class="how">
+    <div><b>1</b><h3>Choose</h3><p>Pick a cake from the menu or design your own.</p></div>
+    <div><b>2</b><h3>Schedule</h3><p>Pickup or delivery, any day and time slot.</p></div>
+    <div><b>3</b><h3>Pay</h3><p>Secure checkout in under a minute.</p></div>
+    <div><b>4</b><h3>Celebrate</h3><p>Track your order until it's ready.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <h2 style="margin-bottom:22px">Questions</h2>
+  <details><summary>How far ahead should I order?</summary><p>Menu cakes can be picked up the same day if ordered before 10am. Custom and wedding cakes need 48 hours.</p></details>
+  <details><summary>Do you deliver?</summary><p>Yes, within 10 miles of the shop for a flat $12. Pickup is always free.</p></details>
+  <details><summary>Can you handle allergies?</summary><p>Tell us in the order notes. We offer gluten-free and nut-free sponges on request.</p></details>
+  <details><summary>Can I change or cancel my order?</summary><p>Free changes up to 24 hours before your pickup or delivery time.</p></details>
+</div></section>
+
+<section class="sec" id="track" style="padding-top:0"><div class="wrap">
+  <h2>Track your order</h2>
+  <form class="trk" id="trkF"><input id="trkN" placeholder="Order number, e.g. SL-1042" aria-label="Order number"><button class="btn">Track</button></form>
+  <div id="trkOut"></div>
+</div></section>
+</main>
+
+<style>
+#adminV{padding:100px 0 80px}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.stats div{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 1px 0 var(--line)}
+.stats b{display:block;font:800 34px Outfit}
+.stats .hot{background:var(--acc);color:#fff}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--card);border-radius:24px;padding:18px;margin-bottom:22px;box-shadow:0 1px 0 var(--line)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:8px}
+td{padding:12px 8px;border-top:1px solid var(--line);vertical-align:top}
+.tim{width:44px;height:44px;object-fit:contain;float:left;margin-right:8px}
+.st{border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.s-New{background:#ffe08a;color:#5a3b00}.s-Baking{background:#fbd0dd;color:#6a1532}.s-Ready{background:#bfe8cf;color:#0f4a2c}.s-Completed{background:#e6ddd6;color:#4a3329}.s-Cancelled{background:#eee;color:#888;text-decoration:line-through}
+td select{padding:8px;width:auto}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.flash{animation:fl 2s}@keyframes fl{0%,40%{background:var(--acc2)}}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.prow img{width:52px;height:52px;object-fit:contain}
+.prow input[type=number]{width:96px}
+.prow span{flex:1}
+.gate{max-width:420px;margin:60px auto;background:var(--card);padding:28px;border-radius:28px;text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="adminV" hidden><div class="wrap">
+  <div class="gate" id="gate">
+    <h2 style="font-size:34px">Owner panel</h2>
+    <p class="demo">Demo login: PIN 1234</p>
+    <form id="gateF" style="display:flex;gap:8px;margin-top:12px"><input id="pin" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="btn acc">Enter</button></form>
+    <p id="gateErr" style="color:var(--acc)"></p>
+  </div>
+  <div id="dash" hidden>
+    <div class="ah"><div><h2>Orders</h2><p class="demo">Sample orders are demo data. New orders from the shop appear here live, even in another tab.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="#top">View shop</a><button class="btn ghost" id="reset">Reset demo</button><button class="btn ghost" id="logout">Log out</button></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <div class="tabs" id="ftabs"></div>
+      <input id="q" placeholder="Search name, phone or order number" aria-label="Search orders" style="margin-bottom:10px">
+      <table class="stack"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>When</th><th>Total</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="panel"><h3 style="font-size:24px;margin-bottom:6px">Products</h3><p class="demo" style="margin-top:0">Change a price or mark a cake sold out. The shop updates right away.</p><div id="prods"></div></div>
+  </div>
+</div></section>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(20,10,8,.45);backdrop-filter:blur(3px)}
+.dpanel{width:min(480px,100%);height:100%;background:var(--bg);overflow:auto;padding:22px;display:flex;flex-direction:column;gap:12px;animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(100%)}}
+.ci{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px}
+.ci img{width:64px;height:64px;object-fit:contain}
+.ci .n{flex:1}.ci small{display:block;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:8px}.seg .chip{flex:1}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.x{align-self:flex-end;background:none;border:0;font-size:28px;cursor:pointer;width:44px;height:44px;color:var(--ink)}
+.done{text-align:center;padding:30px 10px}
+.done .big{font:800 46px Outfit;color:var(--acc)}
+.toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;z-index:60;animation:t .3s;display:flex;gap:10px;align-items:center}
+.toast img{width:34px;height:34px;object-fit:contain}
+@keyframes t{from{translate:-50% 40px;opacity:0}}
+.fly{position:fixed;z-index:70;pointer-events:none;transition:all .8s cubic-bezier(.5,-.3,.3,1)}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+<div class="drawer" id="drawer" hidden><div class="dpanel" role="dialog" aria-label="Cart" id="dpanel"></div></div>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top" style="margin-bottom:6px"><i>S</i>sugarloft</a><div>Fresh cakes, baked daily.</div></div>
+  <div>Tue–Sun · 8am–7pm<br>Pickup or local delivery</div>
+  <div class="demo">Demo site. Shop name, address and contacts are placeholders.</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(+n).toFixed(2).replace(/\.00$/,'');
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]??d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* theme */
+const root=document.documentElement;
+try{const t=localStorage.getItem('sl_theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sl_theme',root.dataset.theme)}catch(e){}};
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>40),{passive:true});
+
+/* data */
+const BASE=[
+ {id:'rasp',name:'Raspberry Gold',cat:'Celebration',img:'img/k1.webp',price:89,desc:'Three tiers of vanilla bean sponge, raspberry jam, gold leaf and macarons.',tag:'Bestseller'},
+ {id:'choc',name:'Chocolate Fudge',cat:'Layer cakes',img:'img/k2.webp',price:54,desc:'Dark cocoa layers, fudge filling and a glossy ganache drip.'},
+ {id:'red',name:'Red Velvet',cat:'Layer cakes',img:'img/k3.webp',price:49,desc:'Buttermilk red velvet, tangy cream cheese frosting, fresh strawberries.'},
+ {id:'straw',name:'Strawberry Shortcake',cat:'Layer cakes',img:'img/k4.webp',price:46,desc:'Light sponge, fresh strawberries and whipped vanilla cream.',tag:'Seasonal'},
+ {id:'cheese',name:'Blueberry Cheesecake',cat:'Cheesecakes',img:'img/k5.webp',price:42,desc:'Dense New York cheesecake with a glossy blueberry compote.'},
+ {id:'cup',name:'Cupcake Six',cat:'Cupcakes',img:'img/k6.webp',price:24,desc:'Six cupcakes with swirled buttercream in three pastel flavors.',sizes:false},
+ {id:'lemon',name:'Lemon Bundt',cat:'Bundts',img:'img/k7.webp',price:38,desc:'Zesty lemon bundt with blueberries and a thick sweet glaze.',sizes:false},
+ {id:'bloom',name:'Blush Bloom',cat:'Wedding',img:'img/k8.webp',price:160,desc:'Two tiers with handmade sugar roses. 48 hours notice.',tag:'Wedding'}];
+const SIZES=[['6"',1,'serves 8'],['8"',1.35,'serves 14'],['10"',1.8,'serves 24']];
+let prods=store.get('sl2_prods',null)||BASE.map(p=>({...p,on:true}));
+const P=id=>prods.find(p=>p.id===id);
+const today=new Date();const ds=d=>{const x=new Date(today);x.setDate(x.getDate()+d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const SEED=()=>[
+ {no:'SL-1041',name:'Jessica Moore',phone:'(512) 555-0182',email:'jess@example.com',mode:'Delivery',addr:'2201 Oak St',date:ds(1),time:'13:00',items:[{n:'Raspberry Gold',o:'8"',q:1,p:120.15,img:'img/k1.webp'}],total:142.07,status:'Baking',note:'Happy Birthday Lily',at:Date.now()-36e5*5},
+ {no:'SL-1040',name:'Marcus Lee',phone:'(512) 555-0147',email:'marcus@example.com',mode:'Pickup',addr:'',date:ds(0),time:'17:30',items:[{n:'Cupcake Six',o:'',q:2,p:24,img:'img/k6.webp'},{n:'Blueberry Cheesecake',o:'6"',q:1,p:42,img:'img/k5.webp'}],total:97.43,status:'Ready',note:'',at:Date.now()-36e5*20},
+ {no:'SL-1039',name:'Ana Rodriguez',phone:'(737) 555-0119',email:'ana@example.com',mode:'Pickup',addr:'',date:ds(-1),time:'11:00',items:[{n:'Red Velvet',o:'10"',q:1,p:88.2,img:'img/k3.webp'}],total:95.48,status:'Completed',note:'',at:Date.now()-36e5*40}];
+let orders=store.get('sl2_orders',null)||SEED();
+let cart=store.get('sl2_cart',[]);
+const save=()=>{store.set('sl2_orders',orders);store.set('sl2_prods',prods);store.set('sl2_cart',cart)};
+
+/* hero stage */
+const stage=$('#stage');let act=0,size=1,mob=false;
+stage.innerHTML=prods.map((p,i)=>`<div class="cake" data-i="${i}"><div class="spin"><img src="${p.img}" alt="${esc(p.name)}" draggable="false"></div></div>`).join('');
+const els=[...stage.children];
+function place(){mob=innerWidth<=860;const n=els.length;
+ els.forEach((el,i)=>{let k=(i-act+n)%n;if(k>n/2)k-=n;
+  let x,y,s,o=1,b=0,z;
+  if(k===0){x=mob?50:52;y=mob?60:64;s=1;z=50}
+  else if(k>0){x=mob?62+k*12:70+k*8;y=(mob?54:59)-k*2.4;s=(mob?.36:.4)/(1+(k-1)*.45);b=k*.8;z=40-k;o=k>3?0:1}
+  else{x=mob?-10:4+k*4;y=mob?96:100;s=1.25;o=0;z=60}
+  el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=z;el.style.opacity=o;
+  el.style.transform=`translate(-50%,-100%) scale(${s})`;el.style.filter=b?`blur(${b}px) drop-shadow(0 6px 6px rgba(40,20,10,.3))`:'none';
+  el.classList.toggle('on',k===0);el.style.pointerEvents=o?'auto':'none'});
+ const sh=$('#shadow');sh.style.left=(mob?50:52)+'%';sh.style.setProperty('--sy',(mob?63:68)+'%');
+ drawInfo()}
+function drawInfo(){const p=prods[act];const n=prods.length;
+ $('#infoIn').classList.remove('fade');void $('#infoIn').offsetWidth;$('#infoIn').classList.add('fade');
+ $('#idx').textContent=String(act+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+ $('#hCat').textContent=p.cat;$('#hName').textContent=p.name;$('#hDesc').textContent=p.desc;
+ $('#bar').style.width=((act+1)/n*100)+'%';
+ const hs=p.sizes!==false;$('#szL').textContent=hs?'Size':'Box';
+ $('#sz').innerHTML=hs?SIZES.map((s,i)=>`<button aria-pressed="${i===size}" data-s="${i}">${s[0]}<small>${s[2]}</small></button>`).join(''):`<button aria-pressed="true" style="grid-column:1/-1">Standard</button>`;
+ const pr=p.price*(hs?SIZES[size][1]:1);$('#hPrice').textContent=money(pr);
+ $('#hAdd').disabled=!p.on;$('#hAdd').textContent=p.on?'Add to cart · '+money(pr):'Sold out today'}
+const go=d=>{act=(act+d+prods.length)%prods.length;place()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#sz').onclick=e=>{const b=e.target.closest('[data-s]');if(b){size=+b.dataset.s;drawInfo()}};
+$('#hAdd').onclick=()=>{const p=prods[act];const hs=p.sizes!==false;addCart({key:p.id+(hs?size:-1),n:p.name,o:hs?SIZES[size][0]:'',p:+(p.price*(hs?SIZES[size][1]:1)).toFixed(2),img:p.img},els[act].querySelector('img'))};
+addEventListener('keydown',e=>{if(!$('#drawer').hidden||$('#shop').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+/* drag to spin + swipe */
+let dx0=null,moved=0;const hero=$('.hero');
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.buy'))return;dx0=e.clientX;moved=0});
+addEventListener('pointermove',e=>{if(dx0===null)return;moved=e.clientX-dx0;const im=els[act].querySelector('img');im.style.transition='none';im.style.transform=`rotateY(${Math.max(-55,Math.min(55,moved*.35))}deg) translateX(${moved*.15}px)`});
+addEventListener('pointerup',e=>{if(dx0===null)return;const im=els[act].querySelector('img');im.style.transition='';im.style.transform='';
+ if(Math.abs(moved)>60)go(moved<0?1:-1);else if(Math.abs(moved)<6){const c=e.target.closest('.cake');if(c&&+c.dataset.i!==act){act=+c.dataset.i;place()}}dx0=null});
+hero.addEventListener('mousemove',e=>{if(dx0!==null||mob)return;const r=hero.getBoundingClientRect();const x=(e.clientX/r.width-.5),y=(e.clientY/r.height-.5);els[act].querySelector('.spin').style.transform=`rotateY(${x*16}deg) rotateX(${-y*8}deg)`});
+addEventListener('resize',place);
+
+/* menu */
+const cats=['All',...new Set(BASE.map(p=>p.cat))];let cat='All';
+function drawCats(){$('#cats').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
+function drawMenu(){const q=$('#search').value.toLowerCase(),so=$('#sort').value;
+ let list=prods.map((p,i)=>({...p,i})).filter(p=>(cat==='All'||p.cat===cat)&&(!q||(p.name+p.desc+p.cat).toLowerCase().includes(q)));
+ if(so==='lo')list.sort((a,b)=>a.price-b.price);if(so==='hi')list.sort((a,b)=>b.price-a.price);
+ $('#grid').innerHTML=list.map(p=>`<article class="card" data-i="${p.i}" tabindex="0" aria-label="${esc(p.name)}">
+  <div class="tile"><span class="badge">${esc(p.tag||p.cat)}</span>${p.on?'':'<div class="so">Sold out today</div>'}<img src="${p.img}" alt="" loading="lazy"></div>
+  <h3>${esc(p.name)}</h3><p>${esc(p.cat)}${p.sizes===false?'':' · 6" to 10"'}</p>
+  <div class="cf"><b>${p.sizes===false?'':'from '}${money(p.price)}</b><span>Baked today</span></div></article>`).join('')||'<p>No cakes match.</p>'}
+$('#cats').onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;drawCats();drawMenu()}};
+$('#search').oninput=drawMenu;$('#sort').onchange=drawMenu;
+const pick=c=>{act=+c.dataset.i;size=1;place();scrollTo({top:0,behavior:'smooth'})};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)pick(c)};
+$('#grid').onkeydown=e=>{const c=e.target.closest('.card');if(c&&e.key==='Enter')pick(c)};
+
+/* custom builder */
+const OPT={tiers:[['1 tier',0],['2 tiers',45],['3 tiers',95]],size:[['6"',55],['8"',75],['10"',100]],flavor:[['Vanilla',0],['Chocolate',0],['Red velvet',5],['Lemon',5],['Funfetti',5]],color:[['Blush','#f4b6c6'],['Cream','#fbf0dc'],['Mint','#bfe8d2'],['Lavender','#d8c6f0'],['Cocoa','#6b3a28']]};
+const cs={tiers:1,size:1,flavor:0,color:0};
+function drawOpts(){document.querySelectorAll('.opts').forEach(o=>{const k=o.dataset.k;o.innerHTML=OPT[k].map((v,i)=>`<button class="chip" aria-pressed="${cs[k]===i}" data-i="${i}">${k==='color'?`<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${v[1]};vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"></span>`:''}${v[0]}</button>`).join('')})}
+const cPrice=()=>OPT.size[cs.size][1]+OPT.tiers[cs.tiers][1]+OPT.flavor[cs.flavor][1];
+function drawTiers(){const col=OPT.color[cs.color][1];const n=cs.tiers+1;let h='';
+ for(let t=0;t<n;t++){const d=(200+cs.size*30)-t*60;const z=t*46;
+  for(let l=0;l<44;l+=4)h+=`<div class="tier" style="width:${d}px;height:${d}px;margin:${-d/2}px;transform:translateZ(${z+l}px);background:${l>=40?col:`color-mix(in srgb,${col} ${78-l}%,#5a3424)`};${l>=40?'box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)':''}"></div>`}
+ const top=(n-1)*46+44;for(let a=0;a<6;a++)h+=`<div class="tier" style="width:16px;height:16px;margin:-8px;transform:rotateZ(${a*60}deg) translateX(${(140-(n-1)*60)/2-14}px) translateZ(${top+6}px) rotateX(-90deg);background:#d63a6d"></div>`;
+ $('#tiers').innerHTML=h;$('#cTotal').textContent=money(cPrice())}
+document.querySelectorAll('.opts').forEach(o=>o.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;cs[o.dataset.k]=+b.dataset.i;drawOpts();drawTiers()});
+$('#cAdd').onclick=()=>{const m=$('#cMsg').value.trim();addCart({key:'custom'+Date.now(),n:'Custom cake',o:`${OPT.tiers[cs.tiers][0]}, ${OPT.size[cs.size][0]}, ${OPT.flavor[cs.flavor][0]}, ${OPT.color[cs.color][0]}${m?` · "${m}"`:''}`,p:cPrice(),img:'img/k8.webp'});$('#cMsg').value=''};
+
+/* cart */
+function toast(t,img){const d=document.createElement('div');d.className='toast';d.innerHTML=(img?`<img src="${img}" alt="">`:'')+'<span></span>';d.lastChild.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)}
+function flyTo(src){if(!src)return;const r=src.getBoundingClientRect(),t=$('#openCart').getBoundingClientRect();const f=src.cloneNode();f.className='fly';Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',animation:'none'});document.body.append(f);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(f.style,{left:t.left+10+'px',top:t.top+'px',width:'40px',height:'40px',opacity:.3})));setTimeout(()=>f.remove(),850)}
+function addCart(it,src){const f=cart.find(c=>c.key===it.key);f?f.q++:cart.push({...it,q:1});save();flyTo(src);setTimeout(drawCount,700);toast(it.n+' added to cart',it.img)}
+function drawCount(){$('#cartCount').textContent=cart.reduce((a,c)=>a+c.q,0)}
+let ck={mode:'Pickup'};let step='cart';
+const sub=()=>cart.reduce((a,c)=>a+c.p*c.q,0);const fee=()=>ck.mode==='Delivery'?12:0;
+const tot=()=>+(sub()+fee()+sub()*.0825).toFixed(2);
+function drawCart(){const d=$('#dpanel');
+ if(step==='done'){d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="done"><div class="big">Thank you!</div><p>Your order <b>${esc(ck.no)}</b> is placed. A confirmation goes to ${esc(ck.email)}.</p><p class="demo">Demo: no payment was taken and no email was sent.</p><button class="btn acc" data-track="${esc(ck.no)}">Track this order</button></div>`;return}
+ if(!cart.length){d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><h2 style="font-size:34px">Your cart</h2><p>Your cart is empty.</p><a class="btn acc" href="#menu" data-x>Browse the menu</a>`;return}
+ const items=cart.map((c,i)=>`<div class="ci"><img src="${c.img}" alt=""><div class="n"><b>${esc(c.n)}</b><small>${esc(c.o)}</small><small>${money(c.p)}</small></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Less">−</button>${c.q}<button data-q="${i}" data-d="1" aria-label="More">+</button></div></div>`).join('');
+ d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><h2 style="font-size:34px">${step==='cart'?'Your cart':'Checkout'}</h2>${items}
+ ${step==='cart'?`<div class="tot"><span>Subtotal</span><span>${money(sub())}</span></div><button class="btn acc" data-next>Checkout</button>`:`
+ <form id="ckF" style="display:flex;flex-direction:column;gap:10px">
+  <div class="seg">${['Pickup','Delivery'].map(m=>`<button type="button" class="chip" data-mode="${m}" aria-pressed="${ck.mode===m}">${m}${m==='Delivery'?' +$12':''}</button>`).join('')}</div>
+  <input id="fName" required placeholder="Full name" autocomplete="name" value="${esc(ck.name||'')}">
+  <div class="two"><input id="fPhone" required placeholder="Phone" autocomplete="tel" value="${esc(ck.phone||'')}"><input id="fEmail" required type="email" placeholder="Email" autocomplete="email" value="${esc(ck.email||'')}"></div>
+  ${ck.mode==='Delivery'?`<input id="fAddr" required placeholder="Delivery address" autocomplete="street-address" value="${esc(ck.addr||'')}">`:''}
+  <div class="two"><input id="fDate" type="date" required min="${ds(0)}" value="${ck.date||ds(1)}" aria-label="Date"><select id="fTime" aria-label="Time">${['09:00','11:00','13:00','15:00','17:30'].map(t=>`<option ${ck.time===t?'selected':''}>${t}</option>`).join('')}</select></div>
+  <textarea id="fNote" rows="2" placeholder="Notes for the baker (allergies, message…)">${esc(ck.note||'')}</textarea>
+  <div class="tot" style="font-weight:400;font-size:15px"><span>Subtotal</span><span>${money(sub())}</span></div>
+  <div class="tot" style="font-weight:400;font-size:15px"><span>${ck.mode}</span><span>${money(fee())}</span></div>
+  <div class="tot" style="font-weight:400;font-size:15px"><span>Tax (8.25%)</span><span>${money(sub()*.0825)}</span></div>
+  <div class="tot"><span>Total</span><span>${money(tot())}</span></div>
+  <button class="btn acc">Place order · ${money(tot())}</button>
+  <p class="demo" style="margin:0">Demo checkout: a real site takes card payment here through Stripe or Square.</p>
+ </form>`}`}
+function grab(){['Name','Phone','Email','Addr','Note','Date','Time'].forEach(k=>{const e=$('#f'+k);if(e)ck[k.toLowerCase()]=e.value})}
+$('#openCart').onclick=()=>{step='cart';$('#drawer').hidden=false;drawCart()};
+$('#drawer').addEventListener('click',e=>{const t=e.target;
+ if(t===$('#drawer')||t.closest('[data-x]')){$('#drawer').hidden=true;if(step==='done')step='cart';return}
+ if(t.dataset.q){const c=cart[t.dataset.q];c.q+=+t.dataset.d;if(c.q<1)cart.splice(t.dataset.q,1);save();drawCount();drawCart()}
+ if(t.dataset.next!==undefined){step='checkout';drawCart()}
+ if(t.dataset.mode){grab();ck.mode=t.dataset.mode;drawCart()}
+ if(t.dataset.track){$('#drawer').hidden=true;step='cart';$('#trkN').value=t.dataset.track;track();location.hash='track'}});
+$('#drawer').addEventListener('submit',e=>{e.preventDefault();grab();
+ const n=Math.max(1041,...orders.map(o=>+o.no.slice(3)))+1;ck.no='SL-'+n;
+ orders.unshift({no:ck.no,name:ck.name,phone:ck.phone,email:ck.email,mode:ck.mode,addr:ck.mode==='Delivery'?ck.addr:'',date:ck.date,time:ck.time,note:ck.note,items:cart.map(c=>({n:c.n,o:c.o,q:c.q,p:c.p,img:c.img})),total:tot(),status:'New',at:Date.now()});
+ cart=[];save();drawCount();step='done';drawCart();ck={...ck,note:''}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').hidden=true});
+
+/* tracking */
+const FLOW=['New','Baking','Ready','Completed'];
+function track(){const n=$('#trkN').value.trim().toUpperCase();const o=orders.find(x=>x.no===n);
+ if(!o){$('#trkOut').innerHTML=`<p>No order found with number ${esc(n)}.</p>`;return}
+ const i=FLOW.indexOf(o.status);
+ $('#trkOut').innerHTML=`<p style="margin-top:20px"><b>${esc(o.no)}</b> · ${esc(o.mode)} on ${esc(o.date)} at ${esc(o.time)} · <span class="st s-${o.status}">${o.status==='New'?'Received':o.status}</span></p>
+ ${o.status==='Cancelled'?'':`<div class="steps">${FLOW.map((s,j)=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div><div class="stepl"><span>Received</span><span>Baking</span><span>${o.mode==='Delivery'?'Out for delivery':'Ready for pickup'}</span><span>Completed</span></div>`}`}
+$('#trkF').onsubmit=e=>{e.preventDefault();track()};
+
+/* admin */
+let authed=false;try{authed=sessionStorage.getItem('sl_auth')==='1'}catch(e){}
+let filt='All';const seen=new Set(orders.map(o=>o.no));
+function drawAdmin(){$('#gate').hidden=authed;$('#dash').hidden=!authed;if(!authed)return;
+ const td=ds(0),active=orders.filter(o=>o.status!=='Cancelled');
+ const S=[['New orders',orders.filter(o=>o.status==='New').length,1],['Due today',orders.filter(o=>o.date===td&&!['Completed','Cancelled'].includes(o.status)).length],['In the oven',orders.filter(o=>o.status==='Baking').length],['Revenue',money(active.reduce((a,o)=>a+o.total,0))]];
+ $('#stats').innerHTML=S.map(s=>`<div class="${s[2]?'hot':''}">${s[0]}<b>${s[1]}</b></div>`).join('');
+ $('#ftabs').innerHTML=['All',...FLOW,'Cancelled'].map(f=>`<button class="chip" aria-pressed="${f===filt}" data-f="${f}">${f} (${f==='All'?orders.length:orders.filter(o=>o.status===f).length})</button>`).join('');
+ const q=$('#q').value.toLowerCase();
+ $('#rows').innerHTML=orders.filter(o=>(filt==='All'||o.status===filt)&&(!q||(o.no+o.name+o.phone).toLowerCase().includes(q))).map(o=>`<tr class="${seen.has(o.no)?'':'flash'}">
+  <td data-l="Order"><b>${esc(o.no)}</b><br><small class="demo">${new Date(o.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></td>
+  <td data-l="Customer">${esc(o.name)}<br><small class="demo">${esc(o.phone)} · ${esc(o.email)}</small></td>
+  <td data-l="Items">${o.items.map(i=>`<div style="overflow:hidden"><img class="tim" src="${esc(i.img)}" alt="">${i.q}× ${esc(i.n)}${i.o?`<br><small class="demo">${esc(i.o)}</small>`:''}</div>`).join('')}${o.note?`<small style="color:var(--acc)">Note: ${esc(o.note)}</small>`:''}</td>
+  <td data-l="When">${esc(o.mode)}<br><small class="demo">${esc(o.date)} ${esc(o.time)}${o.addr?'<br>'+esc(o.addr):''}</small></td>
+  <td data-l="Total"><b>${money(o.total)}</b></td>
+  <td data-l="Status"><span class="st s-${o.status}">${o.status}</span><br><select data-o="${esc(o.no)}" aria-label="Change status" style="margin-top:6px">${[...FLOW,'Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="6">No orders here.</td></tr>';
+ orders.forEach(o=>seen.add(o.no));
+ $('#prods').innerHTML=prods.map((p,i)=>`<div class="prow"><img src="${p.img}" alt=""><span><b>${esc(p.name)}</b><br><small class="demo">${p.cat}</small></span>
+  <label class="demo">$ <input type="number" min="1" step="1" value="${p.price}" data-pp="${i}" aria-label="Price of ${esc(p.name)}"></label>
+  <button class="chip" data-on="${i}" aria-pressed="${p.on}">${p.on?'Available':'Sold out'}</button></div>`).join('')}
+$('#gateF').onsubmit=e=>{e.preventDefault();if($('#pin').value==='1234'){authed=true;try{sessionStorage.setItem('sl_auth','1')}catch(e){}$('#pin').value='';drawAdmin()}else $('#gateErr').textContent='Wrong PIN. Demo PIN is 1234.'};
+$('#logout').onclick=()=>{authed=false;try{sessionStorage.removeItem('sl_auth')}catch(e){}drawAdmin()};
+$('#reset').onclick=()=>{orders=SEED();prods=BASE.map(p=>({...p,on:true}));cart=[];save();drawCount();drawMenu();drawAdmin();drawInfo();toast('Demo data reset')};
+$('#ftabs').onclick=e=>{if(e.target.dataset.f){filt=e.target.dataset.f;drawAdmin()}};
+$('#q').oninput=drawAdmin;
+$('#rows').onchange=e=>{const o=orders.find(x=>x.no===e.target.dataset.o);if(o){o.status=e.target.value;save();drawAdmin();toast(o.no+' → '+o.status)}};
+$('#prods').onchange=e=>{const i=e.target.dataset.pp;if(i!==undefined&&+e.target.value>0){prods[i].price=+e.target.value;save();drawMenu();drawInfo()}};
+$('#prods').onclick=e=>{const i=e.target.dataset.on;if(i!==undefined){prods[i].on=!prods[i].on;save();drawMenu();drawAdmin();drawInfo()}};
+
+/* live sync between tabs */
+addEventListener('storage',e=>{if(!e.key?.startsWith('sl2_'))return;orders=store.get('sl2_orders',orders);prods=store.get('sl2_prods',prods);cart=store.get('sl2_cart',cart);drawCount();drawMenu();drawInfo();if(!$('#adminV').hidden){const nw=orders.filter(o=>!seen.has(o.no));drawAdmin();if(nw.length)toast('New order '+nw[0].no+' from '+nw[0].name,nw[0].items[0]?.img)}});
+
+/* routing */
+function route(){const a=location.hash==='#admin';if(a)$('#drawer').hidden=true;$('#shop').hidden=a;$('#adminV').hidden=!a;$('#nav').classList.toggle('solid',a||scrollY>40);if(a){drawAdmin();scrollTo(0,0)}}
+addEventListener('hashchange',route);
+drawCats();drawMenu();drawOpts();drawTiers();drawCount();place();route();save();
+}
+</script>
+</body>
+</html>
