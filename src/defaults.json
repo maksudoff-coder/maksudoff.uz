@@ -3,69 +3,47 @@
  "projects": [
   {
    "title": {
+    "uz": "Unusual",
+    "ru": "Unusual"
+   },
+   "desc": {
+    "uz": "Krossovkalar do'koni. Mahsulot 3D vitrinada aylanadi, mijoz o'lcham tanlab, Telegram orqali buyurtma beradi.",
+    "ru": "Магазин кроссовок. Товар вращается на 3D-витрине, клиент выбирает размер и заказывает через Telegram."
+   },
+   "tag": {
+    "uz": "Ochiq",
+    "ru": "Открыт"
+   },
+   "url": "https://uskicks.uz",
+   "note": {
+    "uz": "",
+    "ru": ""
+   },
+   "bar": "uskicks.uz",
+   "mock": "",
+   "img": "/img/projects/unusual.webp"
+  },
+  {
+   "title": {
     "uz": "Math Club",
     "ru": "Math Club"
    },
    "desc": {
-    "uz": "Mental arifmetika markazi uchun o'quv platformasi: o'quvchi, o'qituvchi va admin kabinetlari, kunlik mashqlar, davomat, to'lovlar hisobi, 5 tilda.",
-    "ru": "Учебная платформа для центра ментальной арифметики: кабинеты ученика, учителя и администратора, ежедневные тренировки, посещаемость, учёт оплат, 5 языков."
+    "uz": "Mental arifmetika markazi uchun platforma. O'quvchi mashq qiladi, o'qituvchi natijani ko'radi, admin to'lovlarni yuritadi.",
+    "ru": "Платформа для центра ментальной арифметики. Ученик тренируется, учитель видит результат, администратор ведёт оплаты."
    },
    "tag": {
     "uz": "Mijoz uchun",
     "ru": "Для клиента"
    },
-   "url": "",
+   "url": "https://abakusmathclub.com",
    "note": {
-    "uz": "yopiq platforma",
-    "ru": "закрытая платформа"
+    "uz": "",
+    "ru": ""
    },
-   "bar": "mathclub",
+   "bar": "abakusmathclub.com",
    "mock": "math",
-   "img": ""
-  },
-  {
-   "title": {
-    "uz": "Hujjat generatori",
-    "ru": "Генератор документов"
-   },
-   "desc": {
-    "uz": "Shartnoma, ariza va dalolatnomalarni shablon bo'yicha bir necha daqiqada to'ldirib, Word faylga chiqaradi.",
-    "ru": "За несколько минут заполняет договоры, заявления и акты по шаблону и выгружает их в Word."
-   },
-   "tag": {
-    "uz": "Ichki tizim",
-    "ru": "Внутренняя система"
-   },
-   "url": "",
-   "note": {
-    "uz": "har kuni ishlatiladi",
-    "ru": "используется каждый день"
-   },
-   "bar": "hujjat-generator",
-   "mock": "sud",
-   "img": ""
-  },
-  {
-   "title": {
-    "uz": "Bayonnoma tizimi",
-    "ru": "Система протоколов"
-   },
-   "desc": {
-    "uz": "Yig'ilish va majlis bayonnomalarini tez yozish uchun ish joyi: foydalanuvchilar, serverda saqlash, Word'ga eksport.",
-    "ru": "Рабочее место для быстрого ведения протоколов собраний и заседаний: пользователи, хранение на сервере, экспорт в Word."
-   },
-   "tag": {
-    "uz": "Yopiq tizim",
-    "ru": "Закрытая система"
-   },
-   "url": "",
-   "note": {
-    "uz": "ichki foydalanish uchun",
-    "ru": "для внутреннего использования"
-   },
-   "bar": "bayonnoma",
-   "mock": "bay",
-   "img": ""
+   "img": "/img/projects/mathclub.webp"
   },
   {
    "title": {
@@ -73,8 +51,8 @@
     "ru": "Tutor Maksudova"
    },
    "desc": {
-    "uz": "AQShdagi matematika o'qituvchisi uchun platforma: Pre-K dan Calculus gacha 5 700+ mashq, uy vazifasi va sertifikatlar, o'yinlar, video darslar, Telegram bot.",
-    "ru": "Платформа для преподавателя математики из США: 5 700+ навыков от Pre-K до Calculus, домашние задания и сертификаты, игры, видеоуроки, Telegram-бот."
+    "uz": "AQShdagi matematika o'qituvchisi uchun: mashqlar, uy vazifasi, sertifikatlar va Telegram bot.",
+    "ru": "Для преподавателя математики из США: упражнения, домашние задания, сертификаты и Telegram-бот."
    },
    "tag": {
     "uz": "Ochiq",
@@ -200,24 +178,16 @@
    },
    "features": [
     {
-     "uz": "Bitta sahifa, 5–7 blok",
-     "ru": "Одна страница, 5–7 блоков"
+     "uz": "5–7 blok",
+     "ru": "5–7 блоков"
     },
     {
-     "uz": "Telefon va kompyuterga moslashgan",
-     "ru": "Адаптирован под телефон и компьютер"
+     "uz": "Telefonga moslashgan",
+     "ru": "Удобен с телефона"
     },
     {
      "uz": "Arizalar Telegram'ingizga keladi",
-     "ru": "Заявки приходят вам в Telegram"
-    },
-    {
-     "uz": "Google va Yandex'ga qo'shish",
-     "ru": "Добавление в Google и Яндекс"
-    },
-    {
-     "uz": "1 oy bepul tuzatishlar",
-     "ru": "1 месяц бесплатных правок"
+     "ru": "Заявки приходят в Telegram"
     }
    ]
   },
@@ -246,16 +216,8 @@
      "ru": "На узбекском и русском"
     },
     {
-     "uz": "Matn va rasmlarni o'zingiz o'zgartiradigan admin panel",
-     "ru": "Админ-панель, чтобы самому менять тексты и фото"
-    },
-    {
-     "uz": "Arizalar Telegram'ga, tashriflar statistikasi",
-     "ru": "Заявки в Telegram, статистика посещений"
-    },
-    {
-     "uz": "1 oy bepul tuzatishlar",
-     "ru": "1 месяц бесплатных правок"
+     "uz": "Admin panel",
+     "ru": "Админ-панель"
     }
    ]
   },
@@ -276,24 +238,16 @@
    },
    "features": [
     {
-     "uz": "Katalog va mahsulot sahifalari",
-     "ru": "Каталог и страницы товаров"
+     "uz": "Katalog va savat",
+     "ru": "Каталог и корзина"
     },
     {
-     "uz": "Savat, buyurtmalar Telegram'ga keladi",
-     "ru": "Корзина, заказы приходят в Telegram"
+     "uz": "Buyurtmalar Telegram'ga keladi",
+     "ru": "Заказы приходят в Telegram"
     },
     {
-     "uz": "Mahsulot qo'shadigan admin panel",
-     "ru": "Админ-панель для добавления товаров"
-    },
-    {
-     "uz": "O'zbek va rus tillarida",
-     "ru": "На узбекском и русском"
-    },
-    {
-     "uz": "1 oy bepul tuzatishlar",
-     "ru": "1 месяц бесплатных правок"
+     "uz": "Mahsulot qo'shadigan panel",
+     "ru": "Панель для добавления товаров"
     }
    ]
   }

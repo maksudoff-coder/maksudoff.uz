@@ -43,7 +43,7 @@ export function clean(c) {
       url: /^https?:\/\/[^\s"<>]+$/.test(str(p.url, 200)) ? str(p.url, 200) : '',
       note: bi(p.note, 60), bar: str(p.bar, 60),
       mock: MOCKS[p.mock] && p.mock !== 'tg' ? p.mock : '',
-      img: /^\/media\/[\w-]+$/.test(str(p.img, 80)) ? str(p.img, 80) : '',
+      img: /^\/(media\/[\w-]+|img\/projects\/[\w.-]+)$/.test(str(p.img, 80)) ? str(p.img, 80) : '',
     })),
     services: list(c.services, 12, s => ({ title: bi(s.title, 60), desc: bi(s.desc, 300), img: IMG_RE.test(str(s.img, 80)) ? str(s.img, 80) : 'img/kafe-hero.webp' })),
     about: bi(c.about, 1500),

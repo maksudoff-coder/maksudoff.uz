@@ -18,3 +18,7 @@ maksudoff.uz veb-sayti.
 | `LEADS_KV` | KV binding, ixtiyoriy | spamga qarshi limit (IP'dan soatiga 5 ta) |
 
 KV `CONTENT` (maksudoff-content): `content` — admin saqlagan matnlar, `media:*` — yuklangan rasmlar.
+
+## Bosh sahifa ("shisha uy")
+- Manba: `sayt/index.html`, `sayt/main.js`, tarjimalar `sayt/matn.mjs`. `public/index.html` va `public/ru/index.html` qo'lda tahrirlanmaydi: `node sayt/build.mjs` yasaydi.
+- Loyiha, narx, ish tartibi va savollar `src/defaults.json` dan yoki admin panelda saqlangan kontentdan olinadi (`src/render.js`).
