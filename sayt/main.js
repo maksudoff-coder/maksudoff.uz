@@ -2,7 +2,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,HX=170,HY=164,HW=1710,HH=1716;
 /* xonalar: uy rasmida teshik (px), katta suratda diqqat markazi (keng va tor ekran), tomchi tegadigan joy, telefonda [yaqinlashtirish, x, y] */
-const RM=[['site',222,1432,734,1827,.5,.46,.5,[.46,.52]],['shop',1306,1432,1822,1827,.4,.6,.3,[.5,.5]],['fest',1306,568,1822,956,.5,.62,.72,[.5,.6],[.15,.704,.95]],['app',1306,999,1822,1396,.54,.5,.62,[.52,.5]],['crm',772,999,1279,1396,.5,.5,.44,[.5,.36],[.12,.444,.9]],['bot',772,1432,1279,1827,.5,.5,.5,[.505,.5]],['auto',222,999,734,1396,.62,.55,.72,[.735,.44]],['ai',222,568,734,956,.66,.62,.74,[.78,.58],[.2,.847,.96]],['reels',772,568,1279,956,.5,.55,.52,[.3,.52]]];
+const RM=[['site',222,1432,734,1827,.5,.46,.5,[.46,.52]],['shop',1306,1432,1822,1827,.4,.6,.3,[.5,.5]],['fest',1306,568,1822,956,.5,.62,.72,[.5,.6],[.15,.704,.95]],['app',1306,999,1822,1396,.54,.5,.62,[.52,.5]],['crm',772,999,1279,1396,.5,.5,.44,[.5,.36],[.12,.444,.9]],['bot',772,1432,1279,1827,.5,.5,.5,[.505,.5]],['auto',222,999,734,1396,.62,.55,.72,[.735,.44]],['ai',222,568,734,956,.66,.62,.74,[.78,.58],[.2,.847,.96]],['reels',772,568,1279,956,.5,.55,.52,[.3,.52]],['mobil',230,300,950,512,.5,.26,.5,[.4,.5],[.2,.55,.75]]];
+/* 0..8 shisha xonalar, 9 tom ustidagi terrasa. ORD: ro'yxat va pastki qatordagi tartib */
+const TOM=9,ORD=[0,1,TOM,2,3,4,5,6,7,8],yon=(i,k)=>ORD[(ORD.indexOf(i)+k+ORD.length)%ORD.length];
 const CL=RM.map(r=>[(r[1]-HX)/HW,(r[2]-HY)/HH,(r[3]-HX)/HW,(r[4]-HY)/HH]);
 const D=[['Veb-sayt va landing','Vitrinangiz kechasi ham ochiq turadi. Tez ochiladi, telefonda qulay, Google’da topiladi.',['Arizalar Telegram’ga keladi','O‘zbek va rus tillarida','Matnni o‘zingiz o‘zgartirasiz']],
  ['Onlayn do‘kon','Katalog, savat va buyurtma. Yangi mahsulotni telefoningizdan o‘zingiz qo‘shasiz.',['O‘lcham, rang va narxlar','Buyurtma Telegram’ga keladi','Mahsulot qo‘shadigan panel']],
@@ -12,7 +14,8 @@ const D=[['Veb-sayt va landing','Vitrinangiz kechasi ham ochiq turadi. Tez ochil
  ['Telegram bot','Qabulxonada doim navbatchi bor. Bot buyurtma oladi, javob beradi va eslatib turadi.',['Buyurtma, bron va so‘rovnoma','Avtomatik eslatmalar','Sayt va CRM bilan ulanadi']],
  ['Avtomatlashtirish','Har kuni qo‘lda qilinadigan ishni dastur bajaradi: ro‘yxatdan hujjat, hujjatdan hisobot.',['Shartnoma va arizalar Word’da','Excel, sayt va bot orasida almashish','Rejali hisobot va xabarlar']],
  ['AI yordamchi','Sizning narxlar, qoidalar va hujjatlaringizni o‘qib chiqqan yordamchi. Mijozga ham, xodimga ham javob beradi.',['Faqat sizning ma’lumotingizdan','Javob manbasini ko‘rsatadi','Bilmasa, odamga ulaydi']],
- ['Reels va motion video','Instagram va YouTube uchun qisqa videolar. Suratga tushish shart emas.',['Ssenariy, ovoz va montaj','Subtitr va muqova','Mahsulot yoki xizmat reklamasi']]];
+ ['Reels va motion video','Instagram va YouTube uchun qisqa videolar. Suratga tushish shart emas.',['Ssenariy, ovoz va montaj','Subtitr va muqova','Mahsulot yoki xizmat reklamasi']],
+ ['Mobil ilova','iPhone va Android uchun ilova. Mijozning telefonida turadi, bir bosishda ochiladi, yangilikni o‘zi eslatadi.',['App Store va Google Play’ga joylaymiz','Push bildirishnomalar','Sayt va CRM bilan bitta baza']]];
 
 /* ---------- 1-bosqich: sahna (osmon, suv, uy, xonalar) ---------- */
 const VS=`#version 300 es
@@ -23,7 +26,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i)
 float rr(vec2 p,vec2 b,float r){r=min(r,min(b.x,b.y));vec2 q=abs(p)-b+r;vec2 m=max(q,0.);return pow(pow(m.x,2.3)+pow(m.y,2.3),1./2.3)+min(max(q.x,q.y),0.)-r;}`;
 /* F = uysiz toza dengiz; D = yamoqlar (tepada tom ustidagi asl osmon, pastda uyning suvdagi aksi). I = (uy ko'tarilishi 0..1, suv pardasi qayergacha oqib tushgani, to'lqin kuchi) */
 const FS=`#version 300 es
-precision highp float;uniform sampler2D F,H,Z,D,XA,ZA,XB,ZB;uniform vec2 R,E;uniform vec4 I;uniform float t,L[9];uniform vec4 U,V,C[9],S[9],RA,RB,PA,PB,QA,QB,W[5];in vec2 s;out vec4 o;
+precision highp float;uniform sampler2D F,H,Z,D,XA,ZA,XB,ZB;uniform vec2 R,E;uniform vec4 I;uniform float t,L[10];uniform vec4 U,V,C[10],S[10],RA,RB,PA,PB,QA,QB,W[5];in vec2 s;out vec4 o;
 ${NO}
 const vec2 HS=vec2(${HW}.,${HH}.);float BY,LP;
 vec3 pl(vec2 uv){vec3 c=texture(F,uv).rgb;vec2 q=uv*vec2(2880.,1700.)-vec2(1040.,0.);float ex=smoothstep(4.,44.,q.x)*smoothstep(1020.,980.,q.x);
@@ -71,7 +74,7 @@ vec4 lay(sampler2D X,sampler2D Q,vec4 r,vec4 q,vec4 h,vec2 p){vec2 b=r.zw*.5,m=p
  vec2 pp=p-n*pow(1.-x,2.4)*bz*1.25*rim;vec2 w=(pp-r.xy)/r.zw,uv=(1.-sc)*q.zw+w*sc;vec3 c;
  vec2 gx=dFdx(uv),gy=dFdy(uv);
  if(h.x>.001){vec2 v=march(Q,uv,-E*vec2(.0115,.0095),vec4(.001,.001,.999,.999),28.);c=textureGrad(X,v,gx,gy).rgb;}
- if(h.x<.999){vec4 z=C[int(h.w)];vec2 y=z.xy+clamp(uv,.004,.996)*(z.zw-z.xy);vec3 e=textureLod(H,y,0.).rgb;c=mix(e,c,h.x);}
+ if(h.x<.999){vec4 z=C[int(h.w)];vec2 y=z.xy+clamp(uv,.004,.996)*(z.zw-z.xy);vec4 k=textureLod(H,y,0.);vec3 e=k.rgb+(1.-k.a)*vec3(.95,.87,.85);c=mix(e,c,h.x);}
  vec2 l=normalize(vec2(-.5,-.86));float a=dot(n,l);
  c=mix(c,mix(vec3(dot(c,vec3(.33))),c,1.1)*(.9+.1*x),rim*(1.-x));c+=rim*(exp(-sq((-d-1.1)/.9))*(.12+.85*sq(abs(a)))+exp(d*.12)*(max(a,0.)*.24+.05));
  return vec4(c,smoothstep(.7,-.7,d)*q.y);}
@@ -151,27 +154,27 @@ let cur=0,mode=0,hov=-1,y0=0,ctx='uy';const spr=(s,to,k,c,dt)=>{const n=Math.max
 const LA={i:0,o:{x:0,v:0},w:0,d:0,s:null},LB={i:0,o:{x:0,v:0},w:0,d:0,s:null};
 const cell=i=>{const c=CL[i];return[U[0]+c[0]*U[2],U[1]+c[1]*U[3],(c[2]-c[0])*U[2],(c[3]-c[1])*U[3]]};
 const top0=()=>pin.parentNode.offsetTop,go=y=>scrollTo({top:y,behavior:calm?'auto':'smooth'});
-let txt=-1;const text=i=>{const n=el.rc.firstElementChild,d=D[i];$$('#dock button').forEach((b,j)=>{if(j===i){b.setAttribute('aria-current','true');if(el.dock.scrollWidth>el.dock.clientWidth+4)el.dock.scrollTo({left:b.offsetLeft-el.dock.clientWidth/2+27,behavior:'smooth'})}else b.removeAttribute('aria-current')});if(txt===i)return;txt=i;
+const DK=[];let txt=-1;const text=i=>{const n=el.rc.firstElementChild,d=D[i];DK.forEach((b,j)=>{if(j===i){b.setAttribute('aria-current','true');if(el.dock.scrollWidth>el.dock.clientWidth+4)el.dock.scrollTo({left:b.offsetLeft-el.dock.clientWidth/2+27,behavior:'smooth'})}else b.removeAttribute('aria-current')});if(txt===i)return;txt=i;
  const put=()=>{const e=D[txt];n.innerHTML='<h2>'+e[0]+'</h2><p>'+e[1]+'</p><ul>'+e[2].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="nx"><a class="bt dk" href="#narxlar">Narxlar</a><a class="bt lt" href="#ishlar">Loyihalar</a></div>';n.style.opacity=1;n.style.transform=''};if(!n.innerHTML||calm||!mode||LB.o.x<.3)put();else{n.style.opacity=0;n.style.transform='translateY(6px)';setTimeout(put,190)}};
-const thumb=i=>$$('#dock button')[i],home=i=>ctx==='uy'?null:ctx(i);
-const pick=i=>{want(i);want((i+1)%9);if(i===LB.i&&LB.w)return;if(LB.o.x>.02){Object.assign(LA,{i:LB.i,o:{x:LB.o.x,v:LB.o.v},w:0,d:0,s:ctx==='uy'?null:thumb(LB.i)});LB.o={x:0,v:0};LB.d=.14}cur=i;LB.i=i;LB.w=1;LB.s=ctx==='uy'?null:thumb(i);sel(i);text(i)};
+const thumb=i=>DK[i],home=i=>ctx==='uy'?null:ctx(i);
+const pick=i=>{want(i);want(yon(i,1));if(i===LB.i&&LB.w)return;if(LB.o.x>.02){Object.assign(LA,{i:LB.i,o:{x:LB.o.x,v:LB.o.v},w:0,d:0,s:ctx==='uy'?null:thumb(LB.i)});LB.o={x:0,v:0};LB.d=.14}cur=i;LB.i=i;LB.w=1;LB.s=ctx==='uy'?null:thumb(i);sel(i);text(i)};
 const openRoom=(i,from)=>{ctx=from||'uy';y0=scrollY;LB.o={x:0,v:0};LA.o.x=0;LB.d=0;mode=1;rch.x=0;pick(i);LB.s=home(i);root.classList.add('ichkari');if(self===top)try{history.scrollRestoration='manual';history.pushState({xona:1},'')}catch(e){}};
 const shut=back=>{if(!mode)return;mode=0;LB.w=0;LB.s=home(LB.i);root.classList.remove('ichkari');if(!back&&self===top&&history.state&&history.state.xona)try{history.back()}catch(e){}};
 addEventListener('popstate',()=>{shut(true);setTimeout(()=>history.scrollRestoration='auto',60)});
 RM.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',D[i][0]+': xonaga kirish');const c=CL[i];b.style.cssText='left:'+c[0]*100+'%;top:'+c[1]*100+'%;width:'+(c[2]-c[0])*100+'%;height:'+(c[3]-c[1])*100+'%';b.onclick=()=>openRoom(i);const on=()=>{hov=i;fix=D[i][0];put(fix)},of=()=>{hov=-1;fix=null};b.onpointerenter=e=>{if(e.pointerType==='mouse')on()};b.onpointerleave=of;b.onfocus=()=>{if(b.matches(':focus-visible'))on()};b.onblur=of;uy.append(b);
- const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',D[i][0]);k.innerHTML='<img src="img/t-'+r[0]+'.webp" alt="" width="160" height="160"><span>'+D[i][0]+'</span>';k.onclick=()=>pick(i);el.dock.append(k)});
+ const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',D[i][0]);k.innerHTML='<img src="img/t-'+r[0]+'.webp" alt="" width="160" height="160"><span>'+D[i][0]+'</span>';k.onclick=()=>pick(i);DK[i]=k});el.dock.append(...ORD.map(i=>DK[i]));
 el.bk.onclick=()=>shut();document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(mode)shut(true);if(self!==top){const h=a.getAttribute('href'),n=h==='#bosh'?null:$(h);e.preventDefault();if(n)n.scrollIntoView({behavior:calm?'auto':'smooth'});else go(0)}});
-addEventListener('keydown',e=>{if(!mode||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')pick((cur+1)%9);if(e.key==='ArrowLeft')pick((cur+8)%9);if(e.key==='Escape')shut()});
-let sx0=0,sy0=0;const ov=$('#ov');addEventListener('touchstart',e=>{sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx0,y=e.changedTouches[0].clientY-sy0;if(mode&&!e.target.closest('.dock')&&Math.abs(x)>56&&Math.abs(x)>Math.abs(y)*2)pick((cur+(x<0?1:8))%9)},{passive:true});
+addEventListener('keydown',e=>{if(!mode||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')pick(yon(cur,1));if(e.key==='ArrowLeft')pick(yon(cur,-1));if(e.key==='Escape')shut()});
+let sx0=0,sy0=0;const ov=$('#ov');addEventListener('touchstart',e=>{sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx0,y=e.changedTouches[0].clientY-sy0;if(mode&&!e.target.closest('.dock')&&Math.abs(x)>56&&Math.abs(x)>Math.abs(y)*2)pick(yon(cur,x<0?1:-1))},{passive:true});
 el.dock.onpointermove=e=>{if(e.pointerType!=='mouse')return;$$('#dock button').forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));b.style.transform='scale('+(1+.32*Math.exp(-d*d/3600)).toFixed(3)+')'})};el.dock.onpointerleave=()=>$$('#dock button').forEach(b=>b.style.transform='');
 
 /* ---------- yo'nalishlar ro'yxati: keng ekranda nom ustiga borilsa oyna o'zgaradi, telefonda bosilsa xona ochiladi ---------- */
-const QS=['Mijoz sizni internetdan topadi','Katalog, savat va buyurtma','To‘y va tadbir uchun havola','O‘quv tizimi, kabinet, bron','Mijoz va to‘lovlar hisobi','Buyurtma oladi, eslatib turadi','Hujjat va hisobot o‘zi chiqadi','Mijoz savoliga javob beradi','Instagram uchun qisqa videolar'];
+const QS=['Mijoz sizni internetdan topadi','Katalog, savat va buyurtma','To‘y va tadbir uchun havola','O‘quv tizimi, kabinet, bron','Mijoz va to‘lovlar hisobi','Buyurtma oladi, eslatib turadi','Hujjat va hisobot o‘zi chiqadi','Mijoz savoliga javob beradi','Instagram uchun qisqa videolar','iPhone va Android uchun'];
 const lst=$('#lst'),lw=lst.parentNode,loz=$('.loz'),ph=$('.ph'),wide=matchMedia('(min-width:760px)');let si=-1;
-lst.append(...RM.map((r,i)=>{const b=document.createElement('button');b.type='button';b.className='it';b.innerHTML='<img src="img/t-'+r[0]+'.webp" alt="" width="160" height="160" loading="lazy"><b>'+D[i][0]+'</b><span>'+QS[i]+'</span>';b.onpointerenter=e=>{if(e.pointerType==='mouse'&&wide.matches)sel(i)};b.onfocus=()=>{if(wide.matches&&b.matches(':focus-visible'))sel(i)};b.onclick=()=>{if(wide.matches)sel(i);else openRoom(i,j=>lst.children[j].firstElementChild)};return b}));
+const LI=RM.map((r,i)=>{const b=document.createElement('button');b.type='button';b.className='it';b.innerHTML='<img src="img/t-'+r[0]+'.webp" alt="" width="160" height="160" loading="lazy"><b>'+D[i][0]+'</b><span>'+QS[i]+'</span>';b.onpointerenter=e=>{if(e.pointerType==='mouse'&&wide.matches)sel(i)};b.onfocus=()=>{if(wide.matches&&b.matches(':focus-visible'))sel(i)};b.onclick=()=>{if(wide.matches)sel(i);else openRoom(i,j=>LI[j].firstElementChild)};return b});lst.append(...ORD.map(i=>LI[i]));
 $('.tb').innerHTML=D.map(e=>'<div><h3>'+e[0]+'</h3><p>'+e[1]+'</p><ul>'+e[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
-const mark=()=>{const b=lst.children[Math.max(0,si)];loz.style.transform='translateY('+(b.offsetTop)+'px)';loz.style.height=b.offsetHeight+'px'};
-function sel(i){if(i===si)return;const first=si<0;si=i;[...lst.children].forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$$('.tb>div').forEach((d,j)=>d.classList.toggle('on',j===i));mark();const m=document.createElement('img');m.src='img/x-'+RM[i][0]+'.webp';m.alt=D[i][0];m.width=2048;m.height=1536;if(first||calm){ph.prepend(m);while(m.nextElementSibling&&m.nextElementSibling.tagName==='IMG')m.nextElementSibling.remove();return}
+const mark=()=>{const b=LI[Math.max(0,si)];loz.style.transform='translateY('+(b.offsetTop)+'px)';loz.style.height=b.offsetHeight+'px'};
+function sel(i){if(i===si)return;const first=si<0;si=i;LI.forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$$('.tb>div').forEach((d,j)=>d.classList.toggle('on',j===i));mark();const m=document.createElement('img');m.src='img/x-'+RM[i][0]+'.webp';m.alt=D[i][0];m.width=2048;m.height=1536;if(first||calm){ph.prepend(m);while(m.nextElementSibling&&m.nextElementSibling.tagName==='IMG')m.nextElementSibling.remove();return}
  m.className='yangi';ph.insertBefore(m,$('.ph button'));const done=()=>{m.className='';$$('.ph img').forEach(k=>{if(k!==m&&(m.compareDocumentPosition(k)&2))k.remove()})};(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{m.classList.add('keldi');setTimeout(done,820)})))}
 const lay=()=>{lw.classList.toggle('blk',!wide.matches);lw.classList.remove('nam');if(si>=0)mark()};wide.addEventListener('change',lay);lay();new ResizeObserver(()=>si>=0&&mark()).observe(lst);
 $('.ph button').onclick=()=>openRoom(si,()=>ph);
@@ -183,7 +186,7 @@ const where=()=>{let k=-1;SC.forEach((s,i)=>{if(s.getBoundingClientRect().top<in
 /* ---------- buyurtma tomchisi ---------- */
 const ST=[[0,'Dilnoza saytdan tort buyurtma qildi'],[5,'Bot javob berdi: ertaga 16:00 da tayyor'],[4,'CRM buyurtmani ro‘yxatga yozdi'],[6,'Yetkazish varaqasi o‘zi chiqdi'],[7,'AI savolga javob berdi: yong‘og‘i yo‘q'],[-1,'Sizga faqat shu xabar keldi']];
 const FLY=.95,STAY=1.35,ONE=FLY+STAY,TOT=ST.length*ONE,END=TOT+5.2;
-let rt=-1,boost=1,wave=0,dv=0,up0=0,dr=calm?9:-.02,ck=calm?END+1:-1.1,landed=-1,msg='',fix=null;const lev=Array(9).fill(0),wip=Array(9).fill(0),done=Array(9).fill(true),glow=Array(9).fill(0);
+let rt=-1,boost=1,wave=0,dv=0,up0=0,dr=calm?9:-.02,ck=calm?END+1:-1.1,landed=-1,msg='',fix=null;const lev=Array(10).fill(0),wip=Array(10).fill(0),done=Array(10).fill(true),glow=Array(10).fill(0);
 const dots=el.isl.firstElementChild,sp=el.isl.lastElementChild;dots.innerHTML=ST.map(()=>'<u></u>').join('');
 const isl={x:0,v:0},rch={x:0,v:0},dk={x:0,v:0},dkb={x:0,v:0};let islTo=0;
 const mes=m=>{const c=sp.cloneNode();c.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0';c.textContent=m;el.isl.append(c);const w=c.offsetWidth;c.remove();return w+dots.offsetWidth+11+(vw<561?32:39)};
@@ -227,7 +230,7 @@ const tick=(t,dt)=>{
  ex+=(mx-ex)*(1-Math.exp(-dt*4));ey+=(my-ey)*(1-Math.exp(-dt*4));const E=calm?[0,0]:[ex*.85+Math.sin(t*.42)*.5,ey*.55+Math.sin(t*.31+1)*.28];
  for(const L of[LA,LB]){if(L.d>0){L.d-=dt;continue}if(calm){L.o.x=L.w;L.o.v=0}else spr(L.o,L.w,L.w?66:92,L.w?14.5:17,dt);if(!L.w&&L.o.x<.001){L.o.x=0;L.o.v=0}}
  room.x=mode?Math.min(1,room.x+dt*1.75):Math.max(0,room.x-dt*3.4);const ho=(1-ss(0,.4,room.x))*(1-ss(.06,.23,yv)),ro=ss(.62,1,room.x);
- for(let i=0;i<9;i++)if(RT[i]&&RT[i].x)HI[i]=calm?1:Math.min(1,HI[i]+dt*2.6);
+ for(let i=0;i<RM.length;i++)if(RT[i]&&RT[i].x)HI[i]=calm?1:Math.min(1,HI[i]+dt*2.6);
  story(dt,ho);
  /* uy: kirishda suvdan ko'tariladi, pastga aylantirilsa cho'kadi, qaytilsa yana chiqadi */
  dv+=(ss(.04,.36,yv)-dv)*(calm?1:1-Math.exp(-dt*8));const x=calm||rt>9?1:clamp((rt-.35)/2.75),up=x*x*x*(x*(6*x-15)+10)*(1-dv<.001?0:1-dv);
@@ -244,7 +247,7 @@ const tick=(t,dt)=>{
  const c0=cell(cur),zo=1+(ctx==='uy'?.22*ss(0,1,clamp(LB.o.x)):0)+(calm?0:.055*Math.exp(-Math.max(0,t-t0)*.8));
  const rect=L=>{const F=foc(L.i),o=L.o.x,oc=clamp(o),z=zo;let a,rd;if(L.s){const q=L.s.getBoundingClientRect();a=[q.left,q.top,q.width,q.height];rd=Math.min(18,q.width*.2)}else{const c=cell(L.i),cx=c0[0]+c0[2]/2,cy=c0[1]+c0[3]/2;a=[cx+(c[0]-cx)*z,cy+(c[1]-cy)*z,c[2]*z,c[3]*z];rd=52/HW*U[2]*z}
   const b=[-2,-2,vw+4,ih+4],R=[0,1,2,3].map(i=>mix(a[i],b[i],o));
-  return{R,P:[mix(mix(rd,46,ss(0,.55,oc)),2,ss(.82,1,oc)),o>.004?1:0,mix(.5,F[0],oc),mix(.5,F[1],oc)],Q:[HI[L.i],F[2]*oc,1-ss(.72,1,oc),L.i]}};
+  return{R,P:[mix(mix(rd,46,ss(0,.55,oc)),2,ss(.82,1,oc)),o>.004?(L.i===TOM&&!L.s?ss(0,.22,o):1):0,mix(.5,F[0],oc),mix(.5,F[1],oc)],Q:[HI[L.i],F[2]*oc,1-ss(.72,1,oc),L.i]}};
  const RAv=rect(LA),B=rect(LB);if(ip>.01)spr(isl,islTo,190,19,dt);
  if(dry)return;
  const tt=calm?20:t;gl.bindFramebuffer(gl.FRAMEBUFFER,FB);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(P1.P);const u=P1.u,n0=T.Z||T.F;
@@ -277,7 +280,7 @@ sel(4);
  T.F=tex(await dz,{mr:1});size();addEventListener('resize',size);text(0);last=t0=performance.now()/1000;tick(t0,.001);probe();cv.classList.add('on');requestAnimationFrame(loop);
  const[h,z,a]=await uyi;T.D=tex(a);T.Z=tex(z,{f:gl.R8});T.H=tex(h,{pm:1});rt=0;t0=tm;if(scrollY-top0()>innerHeight*.5)rt=9.5;
  if(/[?&]sinov/.test(location.search))window.__s={man:v=>man=v,step:(n,d=.033)=>{for(let i=0;i<n;i++){tm+=d;dry=i<n-1;tick(tm,d)}dry=false},q:v=>{Qk=v;size()},ck:v=>{ck=v;landed=-1;done.fill(v<-.4||v>TOT)},rt:v=>{rt=v;if(v>5)dr=1.6},open:openRoom,shut,info:()=>({ck,rt,mode,dv,dr,o:LB.o.x,U,N,Qk,lev:lev.map(x=>+x.toFixed(2))}),pick,RT};
- await want(0);if(!(navigator.connection&&navigator.connection.saveData))for(const i of[5,4,6,7,8,2,3,1])await want(i);meter=true;
+ await want(0);if(!(navigator.connection&&navigator.connection.saveData))for(const i of[5,4,TOM,6,7,8,2,3,1])await want(i);meter=true;
 }catch(e){if(e)console.error(e.message||e);fail();text(0);const o0=openRoom;const f=()=>{for(const k of['rc','dock','bk'])show(el[k],mode);ov.style.backgroundImage=mode?'url(img/x-'+RM[cur][0]+'.webp)':''};new MutationObserver(f).observe(root,{attributes:true,attributeFilter:['class']});el.dock.addEventListener('click',()=>setTimeout(f,0));addEventListener('scroll',()=>{if(mode&&Math.abs(scrollY-y0)>30)shut();where()},{passive:true});f();where();sp.textContent='Istalgan xonaga kiring';el.isl.style.cssText='left:50%;top:auto;bottom:calc(var(--wb,96px) - 26px);transform:translateX(-50%)'}})();
 
 /* ---------- shisha g'ishtlar: yorug'lik ko'rsatkichga ergashadi, ichi tepadan pastga tiniqlashadi ---------- */

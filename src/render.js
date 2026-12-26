@@ -19,8 +19,8 @@ export function projectsHtml(c, l) {
 export function plansHtml(c, l) {
   return c.plans.map(p => open() + `<h3>${tx(p.name, l)}</h3><p class="nm">${esc(p.price)} <small>${l === 'ru' ? 'сум и выше' : 'so‘mdan'}</small></p><p class="du">${tx(p.time, l)}</p><ul>${p.features.map(f => `<li>${tx(f, l)}</li>`).join('')}</ul><a class="bt lt" href="#yoz" data-plan="${tx(p.name, l)}">${l === 'ru' ? 'Выбрать' : 'Tanlash'}</a>` + close).join('\n')
     + '\n' + open(' wd') + (l === 'ru'
-      ? '<div><h3>Бот, CRM, платформа, автоматизация, AI, видео</h3><p>Цена по договорённости. Напишите, что нужно, оценим объём и назовём сумму.</p></div><p><b>Первым 3 клиентам скидка 30%.</b><br>Ежемесячной платы за хостинг нет.</p>'
-      : '<div><h3>Bot, CRM, platforma, avtomatlashtirish, AI, video</h3><p>Narxi kelishiladi. Nima kerakligini yozing, hajmini ko‘rib aytamiz.</p></div><p><b>Birinchi 3 ta mijozga 30% chegirma.</b><br>Hosting uchun oylik to‘lov yo‘q.</p>') + close;
+      ? '<div><h3>Мобильное приложение, бот, CRM, платформа, автоматизация, AI, видео</h3><p>Цена по договорённости. Напишите, что нужно, оценим объём и назовём сумму.</p></div><p><b>Первым 3 клиентам скидка 30%.</b><br>Ежемесячной платы за хостинг нет.</p>'
+      : '<div><h3>Mobil ilova, bot, CRM, platforma, avtomatlashtirish, AI, video</h3><p>Narxi kelishiladi. Nima kerakligini yozing, hajmini ko‘rib aytamiz.</p></div><p><b>Birinchi 3 ta mijozga 30% chegirma.</b><br>Hosting uchun oylik to‘lov yo‘q.</p>') + close;
 }
 
 export const stepsHtml = (c, l) => c.steps.map(s => `<li><h3>${tx(s.title, l)}</h3><p>${tx(s.desc, l)}</p></li>`).join('');
@@ -30,7 +30,7 @@ export function jsonLd(c, l) {
   const data = [
     { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Maksudoff', url: l === 'ru' ? 'https://maksudoff.uz/ru/' : 'https://maksudoff.uz/',
       image: 'https://maksudoff.uz/og.jpg', logo: 'https://maksudoff.uz/brand/icon-512.png',
-      description: l === 'ru' ? 'Сайты, интернет-магазины, веб-платформы, CRM, Telegram-боты, автоматизация и AI-помощники для бизнеса.' : 'Biznes uchun saytlar, onlayn do‘konlar, platformalar, CRM, Telegram botlar, avtomatlashtirish va AI yordamchilar.',
+      description: l === 'ru' ? 'Сайты, интернет-магазины, мобильные приложения, веб-платформы, CRM, Telegram-боты, автоматизация и AI-помощники для бизнеса.' : 'Biznes uchun saytlar, onlayn do‘konlar, mobil ilovalar, platformalar, CRM, Telegram botlar, avtomatlashtirish va AI yordamchilar.',
       email: 'info@maksudoff.uz', telephone: '+998939625556', priceRange: "2 500 000 – 10 000 000+ so'm",
       address: { '@type': 'PostalAddress', addressLocality: 'Toshkent', addressCountry: 'UZ' }, areaServed: 'UZ',
       sameAs: ['https://t.me/maksudoff', 'https://instagram.com/maksudoff.uz', 'https://t.me/maksudoff_uz'] },
