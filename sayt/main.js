@@ -272,7 +272,7 @@ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();man=true;fail()});
 const loop=n=>{const t=n/1000,dt=t-last;last=t;if(!man){pace(dt);tick(t,Math.min(.05,dt))}requestAnimationFrame(loop)};
 sel(4);
 (async()=>{try{
- if(!gl)throw 0;P1=prog(FS);P2=prog(GS);const uyi=Promise.all([pic('img/uy.webp'),pic('img/uy-z.webp'),pic('img/aks.webp')]);uyi.catch(()=>{});const dz=pic('img/toza.webp');dz.catch(()=>{});await ready(P1);await ready(P2);FB=gl.createFramebuffer();FT=gl.createTexture();const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ if(!gl)throw 0;P1=prog(FS);P2=prog(GS);const uyi=Promise.all([pic('img/uy.webp'),pic('img/uy-z.webp'),pic('img/aks.webp')]);uyi.catch(()=>{});const dz=pic('img/dengiz.webp');dz.catch(()=>{});await ready(P1);await ready(P2);FB=gl.createFramebuffer();FT=gl.createTexture();const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  gl.useProgram(P1.P);['F','H','Z','D','XA','ZA','XB','ZB'].forEach((n,i)=>gl.uniform1i(P1.u(n),i));gl.uniform4fv(P1.u('C'),CL.flat());
  T.F=tex(await dz,{mr:1});size();addEventListener('resize',size);text(0);last=t0=performance.now()/1000;tick(t0,.001);probe();cv.classList.add('on');requestAnimationFrame(loop);
  const[h,z,a]=await uyi;T.D=tex(a);T.Z=tex(z,{f:gl.R8});T.H=tex(h,{pm:1});rt=0;t0=tm;if(scrollY-top0()>innerHeight*.5)rt=9.5;
