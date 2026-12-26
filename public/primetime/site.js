@@ -1,18 +1,14 @@
-const T0 = Date.now();
 const f = document.getElementById('lead');
-if (f) f.addEventListener('submit', async (e) => {
+if (f) f.addEventListener('submit', (e) => {
   e.preventDefault();
-  const m = document.getElementById('msg'), b = f.querySelector('button'), d = Object.fromEntries(new FormData(f));
+  const m = document.getElementById('msg'), d = Object.fromEntries(new FormData(f));
   const badName = d.name.trim().length < 2, badTel = d.phone.replace(/\D/g, '').length < 9;
   f.name.setAttribute('aria-invalid', badName); f.phone.setAttribute('aria-invalid', badTel);
   if (badName || badTel) { m.className = 'msg wide bad'; m.textContent = badName ? 'Ismingizni yozing.' : "Telefon raqamini to'liq yozing, masalan 90 123 45 67."; (badName ? f.name : f.phone).focus(); return; }
-  b.disabled = true; m.className = 'msg wide'; m.textContent = 'Yuborilyapti...';
-  try {
-    const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: d.name, phone: d.phone, msg: `Kurs: ${d.course}. Qulay vaqt: ${d.time}.`, ctx: 'Demo sayt: Prime Time (primetime)', ms: Date.now() - T0 }) });
-    if (!r.ok) throw 0;
-    m.className = 'msg wide good'; m.textContent = "Rahmat, arizangiz qabul qilindi. Tez orada bog'lanamiz."; f.reset();
-  } catch { m.className = 'msg wide bad'; m.textContent = "Ariza yuborilmadi. Iltimos, telefon qiling."; }
-  b.disabled = false;
+  // Namuna: ariza hech qayerga yuborilmaydi, faqat markazga boradigan xabar ko'rsatiladi
+  m.className = 'msg wide good'; m.textContent = "Bu namuna, ariza hech kimga ketmadi. Haqiqiy saytda markazning Telegramiga shunday xabar boradi:";
+  let t = document.getElementById('tg'); if (!t) { t = document.createElement('p'); t.id = 'tg'; t.className = 'tg wide'; f.append(t); }
+  t.textContent = `Yangi ariza\n${d.name.trim()}\n${d.phone.trim()}\nKurs: ${d.course}\nQulay vaqt: ${d.time}`;
 });
 const q = document.getElementById('quiz');
 if (q) {
